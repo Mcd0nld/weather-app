@@ -1,11 +1,26 @@
 import requests # подключаем библиотеку
 
-url = "https://api.open-meteo.com/v1/forecast?latitude=48.2082&longitude=16.3738&current=temperature_2m"
+url = "https://api.open-meteo.com/v1/forecast"
 
-response = requests.get(url) # выполняем http-запрос методом get
+params = {
+    "latitude": 48.2082,
+    "longitude": 16.3738,
+    "current": ["temperature_2m", "relative_humidity_2m", "apparent_temperature", "wind_speed_10m"]
+}
+
+response = requests.get(url, params=params) # выполняем http-запрос методом get с параметрами
 # проверяем статус до преобразования
 if response.status_code == 200:
     data = response.json() # преобразуем исходный json в словарь
+    print("============================")
+    print("       ПОГОДА В ВЕНЕ        ")
+    print("============================\n")
+    print(f"Температура:        {data['current']['temperature_2m']}{data['current_units']['temperature_2m']}")
+    print(f"Ощущается как:      {data['current']['apparent_temperature']}{data['current_units']['apparent_temperature']}")
+    print(f"Влажность:          {data['current']['relative_humidity_2m']}{data['current_units']['relative_humidity_2m']}")
+    print(f"Скорость ветра:     {data['current']['wind_speed_10m']}{data['current_units']['wind_speed_10m']}")
+    print("\n============================")
+    
     print(f"Текущая температура в Вене: {data['current']['temperature_2m']}{data['current_units']['temperature_2m']}")
 else:
     print("Ошибка запроса!")
@@ -13,7 +28,7 @@ else:
     print(f"Описание: {response.json()['reason']}")
 
 
-
+# ?latitude=48.2082&longitude=16.3738&current=temperature_2m
 # data = {
 #     "latitude":48.19585,
 #     "longitude":16.367817,
