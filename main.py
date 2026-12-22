@@ -3,23 +3,14 @@ import requests # подключаем библиотеку
 url = "https://api.open-meteo.com/v1/forecast?latitude=48.2082&longitude=16.3738&current=temperature_2m"
 
 response = requests.get(url) # выполняем http-запрос методом get
-
-print(response)
-print(type(response))
-print(response.status_code)
-print(type(response.status_code)) # int
-print(response.text)
-print(type(response.text))
-print(type(response.json())) # получили словарь, 
-print(type(response.json)) # получили метод, не совсем понимаю причину
-
-data = response.json() # преобразуем исходный json в словарь
-# получаем температуру и единицу измерения
-
+# проверяем статус до преобразования
 if response.status_code == 200:
-    print(f"Текущая температура в Вене: {data["current"]["temperature_2m"], data["current_units"]["temperature_2m"]}")
+    data = response.json() # преобразуем исходный json в словарь
+    print(f"Текущая температура в Вене: {data['current']['temperature_2m']}{data['current_units']['temperature_2m']}")
 else:
-    print("Ошибка!")
+    print("Ошибка запроса!")
+    print(f"Код ошибки: {response.status_code}")
+    print(f"Описание: {response.json()['reason']}")
 
 
 
