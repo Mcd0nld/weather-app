@@ -1,58 +1,52 @@
 import requests
 
-city = input("Введите город: ").strip().lower()
+city_name = input("Введите город: ").strip()
 
-url = "https://geocoding-api.open-meteo.com/v1/search"
+geo_url = "https://geocoding-api.open-meteo.com/v1/search"
 
 params = {
-    "name": city,
+    "name": city_name,
     "count": 5,
     "language": "ru",
     "format": "json"
 }
 
-response = requests.get(url, params=params)
+geo_response = requests.get(geo_url, params=params)
 
-if response.status_code == 200:
-    data = response.json()
-    # тут хотел проверку сделать, но не выдает пустого cловаря
-    if 'results' in data:
+if geo_response.status_code == 200:
+    geo_data = geo_response.json()
+    # проверка чтобы словарь не был пустым
+    if geo_data.get('results'):
 
-        for i, item in enumerate(data['results'], start=1):
-            print(f"{i}. {item['name']}, {item['country']}")
+        for index, city in enumerate(geo_data['results'], start=1):
+            print(f"{index}. {city['name']}, {city['country']}")
         
         while True:
             try:
-                num = int(input("Введите цифру города: "))
-                if 1 <= num < len(data['results']):
+                choice = int(input("Введите номер города: "))
+                if 1 <= choice <= len(geo_data['results']):
                     print('Успешно!')
                     break
                 else:
-                    print("Не верный диапазон. Попробуйте снова")
+                    print("Не верный диапазон. Попробуйте снова.")
             except ValueError:
-                print("Ошибка! Введите цифру")
+                print("Ошибка! Введите целое число.")
             
-        result = data['results'][num - 1]
+        selected_city = geo_data['results'][choice - 1]
         print("\nВы выбрали:")
-        print(f"Город: {result.get('name')}")
-        print(f"Страна: {result.get('country')}")
-        print(f"Широта: {result.get('latitude')}")
-        print(f"Долгота: {result.get('longitude')}")
-        print(f"Население: {result.get('population')}")
-        print(f"Часовой пояс: {result.get('timezone')}")
+        print(f"Город: {selected_city.get('name')}")
+        print(f"Страна: {selected_city.get('country')}")
+        print(f"Широта: {selected_city.get('latitude')}")
+        print(f"Долгота: {selected_city.get('longitude')}")
+        print(f"Население: {selected_city.get('population', 'Нет данных')}")
+        print(f"Часовой пояс: {selected_city.get('timezone')}")
 
-        # print(response.text)
-        # print(data['results'][0]['name'])
-        # print(data['results'][0]['country'])
-        # print(data['results'][0]['latitude'])
-        # print(data['results'][0]['longitude'])
-        # print(data['results'][0]['population'])
-        # print(data['results'][0]['timezone'])
+        # print(geo_response.text)
     else:
         print("Город не найден. Проверьте правильность написания")
 else:
     print("Ошибка запроса!")
-    print(f"Код ошибки: {response.status_code}")
+    print(f"Код ошибки: {geo_response.status_code}")
 
 # широта (latitude) от -90 до 90
 # долгота (longitude) от -180 до 180
