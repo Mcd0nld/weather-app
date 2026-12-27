@@ -3,25 +3,35 @@ import geocoding
 
 # функция для управление приложением
 def main():
+    print("="*30)
+    print(f"{'WEATHER APP':^30}")
+    print("="*30)
+
     while True:
-        city_name = input("Введите город: ").strip() # str
+        city_name = input("Введите название города: ").strip() # str
         if not city_name:
             print("Название города не может быть пустым. Попробуйте снова.")
             continue
-        break
+        if city_name in ('exit', 'e'):
+            print("До скорых встреч!")
+            break
 
-    cities = geocoding.search_cities(city_name) # list
-    if cities is None:
-        return "Попробуйте снова позже."
-    if cities:
-        selected_city = geocoding.choose_city(cities) # dict
-        latitude = selected_city.get('latitude') # float(int)
-        longitude = selected_city.get('longitude') 
-        city_weather = weather.get_weather(latitude, longitude) # dict
-        # не совсем понимаю как проверить результат выполнения get_weather
-        weather.display_weather(selected_city, city_weather)
-    else:
-        print("Ошибка! Такого города нет.")
+        cities = geocoding.search_cities(city_name) # list
+        if cities is None:
+            print("Попробуйте снова позже.")
+            continue
+        if cities:
+            selected_city = geocoding.choose_city(cities) # dict
+            latitude = selected_city.get('latitude') # float(int)
+            longitude = selected_city.get('longitude') 
+            city_weather = weather.get_weather(latitude, longitude) # dict
+            if city_weather is None:
+                print("Повторите попытку позже.")
+                continue
+            else:
+                weather.display_weather(selected_city, city_weather)
+        else:
+            print("Ошибка! Такого города нет.")
 
 if __name__ == "__main__":
     main()
