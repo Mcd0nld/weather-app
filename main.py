@@ -3,16 +3,16 @@ import geocoding
 
 # функция для управление приложением
 def main():
-    print("="*30)
-    print(f"{'WEATHER APP':^30}")
-    print("="*30)
+    print("="*50)
+    print(f"{'WEATHER APP':^50}")
+    print("="*50)
 
     while True:
         city_name = input("Введите название города: ").strip() # str
         if not city_name:
             print("Название города не может быть пустым. Попробуйте снова.")
             continue
-        if city_name in ('exit', 'e'):
+        if city_name in ('exit', 'выход'):
             print("До скорых встреч!")
             break
 
