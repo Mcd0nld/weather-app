@@ -1,9 +1,22 @@
 import requests
 
-# выполнение http-запросов и обработка ошибок
-def fetch_json(url, params):
+
+REQUEST_TIMEOUT = (3, 10)
+
+
+def fetch_json(url: str, params: dict) -> dict | None:
+    """
+    Выполняет запрос и обрабатывает ошибки.
+
+    Args:
+        url: Базовый URL адрес веб-приложения.
+        params: Параметры поиска.
+    
+    Returns:
+        Словарь ответа или None.
+    """
     try:
-        response = requests.get(url, params=params, timeout=(3,10))
+        response = requests.get(url, params=params, timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
         return response.json()
     # превышение времени ожидания

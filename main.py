@@ -1,14 +1,23 @@
 import weather
 import geocoding
 
-# функция для управление приложением
-def main():
-    print("="*50)
-    print(f"{'WEATHER APP':^50}")
-    print("="*50)
+
+MAX_WIDTH = 50
+
+
+def main() -> None:
+    """
+    Управление приложением.
+    
+    Returns:
+        None.
+    """
+    print("=" * MAX_WIDTH)
+    print(f"{'WEATHER APP':^{MAX_WIDTH}}")
+    print("=" * MAX_WIDTH)
 
     while True:
-        city_name = input("Введите название города: ").strip() # str
+        city_name = input("Введите название города: ").strip().lower() # str
         if not city_name:
             print("Название города не может быть пустым. Попробуйте снова.")
             continue
@@ -18,7 +27,7 @@ def main():
 
         cities = geocoding.search_cities(city_name) # list
         if cities is None:
-            print("Попробуйте снова позже.")
+            print("Попробуйте снова позже...")
             continue
         if cities:
             selected_city = geocoding.choose_city(cities) # dict
@@ -26,7 +35,7 @@ def main():
             longitude = selected_city.get('longitude') 
             city_weather = weather.get_weather(latitude, longitude) # dict
             if city_weather is None:
-                print("Повторите попытку позже.")
+                print("Повторите попытку позже...")
                 continue
             else:
                 weather.display_weather(selected_city, city_weather)
